@@ -1,0 +1,50 @@
+{
+  "identity": {},
+  "preferences": {
+    "pricing_preference": {
+      "value": "free options",
+      "updated": "2026-12-20"
+    },
+    "prefers_free_models": {
+      "value": "wants free models, dislikes pay-per-message pricing",
+      "updated": "2026-12-20"
+    },
+    "preferred_interaction": {
+      "value": "wants to make phone calls for long-term use",
+      "updated": "2026-12-20"
+    },
+    "form_of_address": {
+      "value": "boss",
+      "updated": "2026-12-20"
+    },
+    "preferred_title": {
+      "value": "boss",
+      "updated": "2026-12-20"
+    },
+    "browser_tabs_to_close": {
+      "value": "Microsoft Edge tabs",
+      "updated": "2026-12-20"
+    },
+    "hud_command_clarification_preference": {
+      "value": "ask whether to pull up on screen or switch HUDs",
+      "updated": "2026-12-20"
+    },
+    "budget": {
+      "value": "free only",
+      "updated": "2026-12-20"
+    }
+  },
+  "projects": {
+    "goal": {
+      "value": "make the AI self-sustaining without relying on a source of income",
+      "updated": "2026-12-20"
+    },
+    "business": {
+      "value": "building websites for clients",
+      "updated": "2026-12-21"
+    }
+  },
+  "relationships": {},
+  "wishes": {},
+  "notes": {}
+}

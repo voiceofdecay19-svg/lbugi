@@ -1,0 +1,24 @@
+PyQt6
+numpy
+pandas
+sounddevice
+google-genai
+requests
+beautifulsoup4
+ddgs
+playwright
+pyautogui
+pyperclip
+pygetwindow; sys_platform == "win32"
+opencv-python
+mss
+pillow
+psutil
+pypdf
+python-docx
+python-pptx
+openpyxl
+send2trash
+youtube-transcript-api
+comtypes; sys_platform == "win32"
+pycaw; sys_platform == "win32"
