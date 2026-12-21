@@ -1,6 +1,8 @@
 import json
 import mimetypes
 import os
+import threading
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -176,7 +178,9 @@ def run():
         server = HexedServer((host, port), Handler)
     except OSError as error:
         raise SystemExit(f"Could not bind HEXED to {host}:{port}: {error}") from error
-    print(f"HEXED is ready at http://{host}:{port}")
+    url = f"http://{host}:{port}"
+    print(f"HEXED is ready at {url}")
+    threading.Timer(1, webbrowser.open, args=(url,)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

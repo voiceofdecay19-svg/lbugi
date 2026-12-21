@@ -9,6 +9,16 @@ it thinks, and goes red when muted.
 
 ## Quick start
 
+### Windows HEXED dashboard
+
+1. Install Python 3.10 or newer and Git.
+2. In PowerShell, run `git clone https://github.com/voiceofdecay19-svg/lbugi.git`, then `cd lbugi`.
+3. Double-click `Run-HEXED.bat`. It starts the local HEXED dashboard and opens it in your browser. Leave the terminal window open while using HEXED; press **Ctrl+C** there to stop it.
+
+The browser dashboard is the lightweight local HEXED interface. To start the existing voice-enabled desktop application instead, follow the setup instructions below.
+
+### Existing desktop application
+
 ```bash
 cd hexed
 pip install -r requirements.txt     # or: python setup.py (also installs the browser engine)
