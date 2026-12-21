@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090912">
+  <title>HEXED — Personal AI Operating System</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="HEXED home">
+        <span class="brand-mark">H</span>
+        <span><strong>HEXED</strong><small>PERSONAL AI SYSTEM</small></span>
+      </a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-view="command"><span>◈</span> Command center</button>
+        <button class="nav-item" data-view="monitor"><span>⌁</span> System monitor</button>
+        <button class="nav-item" data-view="tasks"><span>▤</span> Task operations</button>
+        <button class="nav-item" data-view="memory"><span>◎</span> Memory</button>
+        <button class="nav-item" data-view="activity"><span>≋</span> Activity log</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="connection"><i></i><span>LOCAL SYSTEM</span><b>SECURE</b></div>
+        <small>HEXED CORE · BUILD 0.1</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">PERSONAL ARTIFICIAL INTELLIGENCE</span><h1 id="page-title">Command center</h1></div>
+        <div class="top-status"><span class="live-dot"></span><span id="system-status">ALL SYSTEMS NOMINAL</span><button id="refresh" title="Refresh system status" aria-label="Refresh system status">↻</button></div>
+      </header>
+
+      <section class="view active" id="view-command">
+        <div class="hero-grid">
+          <section class="visual-card panel">
+            <div class="panel-top"><span class="eyebrow">NEURAL INTERFACE</span><span class="state-pill" id="ai-state">STANDBY</span></div>
+            <div class="visualizer" id="visualizer" aria-label="HEXED idle visualizer">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+              <div class="core"><span>HEXED</span><small>AI CORE</small></div>
+              <div class="spark spark-a"></div><div class="spark spark-b"></div>
+            </div>
+            <div class="greeting"><h2>At your service.</h2><p>Ready to think, plan, and assist. What would you like to accomplish?</p></div>
+          </section>
+          <section class="panel metrics-card">
+            <div class="panel-heading"><div><span class="eyebrow">LIVE TELEMETRY</span><h2>System overview</h2></div><span class="subtle">READ-ONLY</span></div>
+            <div class="metric" data-metric="cpu"><div class="metric-label"><span>CPU LOAD</span><b id="cpu-value">—</b></div><div class="meter"><i id="cpu-bar"></i></div></div>
+            <div class="metric" data-metric="memory"><div class="metric-label"><span>MEMORY</span><b id="memory-value">—</b></div><div class="meter"><i id="memory-bar"></i></div></div>
+            <div class="metric" data-metric="storage"><div class="metric-label"><span>STORAGE</span><b id="storage-value">—</b></div><div class="meter"><i id="storage-bar"></i></div></div>
+            <div class="metric-meta"><span id="platform">Platform information unavailable</span><span id="process-count">— processes</span></div>
+            <div class="availability" id="availability">Sensor readings are reported only when supported.</div>
+          </section>
+        </div>
+
+        <section class="panel chat-panel">
+          <div class="panel-heading"><div><span class="eyebrow">SECURE CONVERSATION</span><h2>Talk to HEX</h2></div><div class="provider-controls"><label for="provider-select">MODEL PROVIDER</label><select id="provider-select" aria-label="Select AI provider"><option value="">Not configured</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option><option value="ollama">Ollama</option></select></div></div>
+          <div class="messages" id="messages" aria-live="polite">
+            <div class="message hex-message"><span class="avatar">H</span><p>Good day. HEXED is online. I can help organize tasks and answer questions once an AI provider is configured.</p></div>
+          </div>
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="chat-input">Message HEXED</label>
+            <input id="chat-input" maxlength="4000" autocomplete="off" placeholder="Give HEX a task or ask a question…" required>
+            <button type="submit" id="send-button"><span>SEND</span><b>↗</b></button>
+          </form>
+          <p class="privacy-note">Messages are stored locally. When configured, chat messages are sent to the selected AI provider.</p>
+        </section>
+      </section>
+
+      <section class="view" id="view-monitor">
+        <div class="section-intro"><span class="eyebrow">HARDWARE & PERFORMANCE</span><h2>System monitor</h2><p>Live readings are supplied by supported local monitoring interfaces. Unsupported sensors remain unavailable.</p></div>
+        <div class="monitor-grid">
+          <article class="panel monitor-tile"><span class="eyebrow">CPU UTILIZATION</span><strong id="monitor-cpu">—</strong><p id="monitor-processor">Awaiting sensor data</p></article>
+          <article class="panel monitor-tile"><span class="eyebrow">MEMORY IN USE</span><strong id="monitor-memory">—</strong><p>RAM utilization</p></article>
+          <article class="panel monitor-tile"><span class="eyebrow">STORAGE IN USE</span><strong id="monitor-storage">—</strong><p>Primary filesystem</p></article>
+          <article class="panel monitor-tile"><span class="eyebrow">CPU TEMPERATURE</span><strong id="monitor-temp">Unavailable</strong><p>Hardware sensor dependent</p></article>
+          <article class="panel monitor-tile"><span class="eyebrow">GPU UTILIZATION</span><strong id="monitor-gpu">Unavailable</strong><p>GPU telemetry adapter not detected</p></article>
+          <article class="panel monitor-tile"><span class="eyebrow">RUNNING PROCESSES</span><strong id="monitor-processes">—</strong><p>Process count</p></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="section-intro"><span class="eyebrow">PERSONAL OPERATIONS</span><h2>Task operations</h2><p>Track work in a private local task list. No computer actions are run automatically.</p></div>
+        <form class="inline-form panel" id="task-form"><label class="sr-only" for="task-input">New task</label><input id="task-input" maxlength="500" placeholder="Add a task to your operations list…" required><button type="submit">ADD TASK <b>＋</b></button></form>
+        <div class="task-list" id="task-list"></div>
+      </section>
+
+      <section class="view" id="view-memory">
+        <div class="section-intro"><span class="eyebrow">PERSONAL KNOWLEDGE</span><h2>Memory</h2><p>Only save notes you explicitly add. Memories are stored locally and can be removed here.</p></div>
+        <form class="inline-form panel" id="memory-form"><label class="sr-only" for="memory-input">Save a memory</label><input id="memory-input" maxlength="4000" placeholder="A preference, project detail, or note to remember…" required><button type="submit">SAVE MEMORY <b>＋</b></button></form>
+        <div class="memory-list" id="memory-list"></div>
+      </section>
+
+      <section class="view" id="view-activity">
+        <div class="section-intro"><span class="eyebrow">AUDIT TRAIL</span><h2>Activity log</h2><p>Local task and memory changes. Conversation content is not included in this log.</p></div>
+        <div class="activity-list panel" id="activity-list"></div>
+      </section>
+
+      <footer class="footer"><span>HEXED · LOCAL-FIRST PERSONAL AI</span><span>NO COMMAND EXECUTION · NO EXTERNAL ACTIONS</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
