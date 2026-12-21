@@ -59,7 +59,9 @@ def _request(url, payload, headers):
         raise ProviderError(f"Provider request failed: {error}") from error
 
 
-def _required_key(provider):
+def _required_key(provider, api_key=None):
+    if api_key:
+        return api_key
     key_name = KEYS.get(provider) or PROVIDERS.get(provider, (None, None, None))[1]
     key = os.environ.get(key_name) if key_name else None
     if key_name and not key:
@@ -67,8 +69,8 @@ def _required_key(provider):
     return key
 
 
-def _complete_with(provider, model, messages):
-    key = _required_key(provider)
+def _complete_with(provider, model, messages, api_key=None):
+    key = _required_key(provider, api_key)
     system = "You are HEXED (HEX), a composed, professional personal assistant. Be clear about uncertainty and never claim an action was completed unless verified."
     if provider in PROVIDERS:
         url = os.environ.get("OLLAMA_BASE_URL", PROVIDERS[provider][0]) if provider == "ollama" else PROVIDERS[provider][0]
@@ -100,7 +102,7 @@ def _complete_with(provider, model, messages):
     raise ProviderError(f"Unsupported provider: {provider}")
 
 
-def complete(messages, selected_provider=None):
+def complete(messages, selected_provider=None, api_key=None):
     if not messages:
         raise ProviderError("Conversation is empty.")
     provider = (selected_provider or os.environ.get("HEXED_PROVIDER", "")).strip().lower()
@@ -115,7 +117,12 @@ def complete(messages, selected_provider=None):
             continue
         model = choose_model(messages, candidate)
         try:
-            return {"text": _complete_with(candidate, model, messages), "provider": candidate, "model": model}
+            candidate_key = api_key if candidate == provider else None
+            return {
+                "text": _complete_with(candidate, model, messages, candidate_key),
+                "provider": candidate,
+                "model": model,
+            }
         except (ProviderError, KeyError, IndexError, TypeError) as error:
             failures.append(f"{candidate}: {error}")
     raise ProviderError("; ".join(failures))

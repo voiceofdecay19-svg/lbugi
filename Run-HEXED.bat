@@ -17,9 +17,16 @@ if errorlevel 1 (
     exit /b 1
 )
 
-py -m hexed.server
+py -c "import tkinter" >nul 2>&1
+if errorlevel 1 (
+    echo Tkinter is missing. Reinstall Python and include Tcl/Tk and IDLE.
+    pause
+    exit /b 1
+)
+
+py -m hexed.desktop
 if errorlevel 1 (
     echo.
-    echo HEXED could not start. If port 8765 is already in use, close the other app and retry.
+    echo HEXED could not start. Check the message above, then try again.
     pause
 )

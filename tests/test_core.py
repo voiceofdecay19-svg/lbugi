@@ -9,6 +9,8 @@ from unittest.mock import patch
 
 from hexed.providers import choose_model
 from hexed.server import Handler, HexedServer
+from hexed.credentials import CredentialStore
+from hexed import providers
 from hexed.store import Store
 
 
@@ -76,6 +78,30 @@ class ProviderRoutingTests(unittest.TestCase):
     def test_provider_has_a_real_default_model(self):
         with patch.dict(os.environ, {}, clear=True):
             self.assertEqual(choose_model([{"content": "hello"}], "gemini"), "gemini-2.0-flash")
+
+    def test_explicit_api_key_is_used_without_environment_variable(self):
+        response = {"choices": [{"message": {"content": "ready"}}]}
+        with patch.dict(os.environ, {}, clear=True), patch(
+            "hexed.providers._request", return_value=response
+        ) as send:
+            answer = providers.complete(
+                [{"role": "user", "content": "hello"}],
+                "openai",
+                "key-from-desktop",
+            )
+        self.assertEqual(answer["text"], "ready")
+        self.assertEqual(send.call_args.args[2]["Authorization"], "Bearer key-from-desktop")
+
+
+class CredentialStoreTests(unittest.TestCase):
+    def test_provider_key_can_be_saved_and_retrieved_in_session(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = CredentialStore(os.path.join(directory, "credentials.bin"))
+            store.set("openai", "test-key")
+            self.assertEqual(store.get("openai"), "test-key")
+            self.assertTrue(store.has("openai"))
+            store.set("openai", "")
+            self.assertFalse(store.has("openai"))
 
 
 class HttpApiTests(unittest.TestCase):
